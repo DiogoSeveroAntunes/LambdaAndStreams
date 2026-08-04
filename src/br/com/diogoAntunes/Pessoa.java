@@ -1,5 +1,7 @@
 package br.com.diogoAntunes;
 
+import java.util.Objects;
+
 public class Pessoa {
     String id;
     String nome;
@@ -9,6 +11,10 @@ public class Pessoa {
         this.id = id;
         this.nome = nome;
         this.sexo = sexo;
+    }
+
+    public Pessoa() {
+
     }
 
     public String getId() {
@@ -30,4 +36,15 @@ public class Pessoa {
         this.sexo = sexo;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Pessoa pessoa = (Pessoa) o;
+        return Objects.equals(id, pessoa.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
 }
